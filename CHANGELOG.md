@@ -14,6 +14,15 @@ Counts in brackets are totals after that day.
 
 ## 2026-11-28
 
+### Labs (literature and writing, ages 11–14, #PRNUM)
+Six new labs for the weakest corner of the map, English writing and literature for ages 11–14 (881 labs). All stories, dialogues and style samples are written separately in EN, RU and HU (own names, towns and details per language, not translations); people are drawn with `labs/people.js`.
+- `sentence-pace` "The Speed of a Sentence": one jump onto a ferry in three rhythms with a reader's-pulse monitor, a bike ride where the child picks long or short paragraphs to follow the story's tension, and one second of a football match stretched into a long sentence (slow motion).
+- `story-order` "Shuffle the Story": five winter scenes on a time line and a story line, swap them and watch tension and curiosity curves; plant one of three details in the first scene and see which one fires (Chekhov's gun); tap where two short texts jump back in time.
+- `who-said` "Who Said That?": five friends by a broken-down bus say the same thought five ways; match lines to speakers, find the same voices in two new scenes, and compare told and shown versions of a feeling.
+- `style-detective` "Style Detective": three invented writers describe the same first snow, with style fingerprints computed from the text (sentence length, sounds, colours and comparisons, "I and you"); guess the writers of six passages and find the sentence an editor slipped in.
+- `two-masks` "Two Masks": a baker blames his friend for a lost recipe; the same start plays as comedy or tragedy on a small stage, a slider moves the moment the truth comes out, and four comic tools are found in the text.
+- `thirty-years` "The Same Day, 30 Years On": a girl's diary about selling honey with her grandad, then memoirs 10 and 30 years later; a memory board shows details that fade, change or gain meaning, plus sorting diary and memoir lines and deciding which source to trust for what.
+
 ### Labs (Balaton portraits redrawn, #756)
 - `balaton-park`: all nine "Ki vagyok?" portraits redrawn as small scenes with one clean outline per animal or plant, shading and a habitat background (egret in shallow water, otter on a log, root vole in a wet meadow, buffalo in mud, bird's-eye primrose with its mealy rosette, long-eared bat at night, honey buzzard at a dug-out wasp nest, bee orchid spike, winter aconite in snow); closer crops where the animal was small.
 
