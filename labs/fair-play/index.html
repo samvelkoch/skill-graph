@@ -55,6 +55,7 @@
 <body>
 <script type="module">
 import { shell, canvasLoop, secretLab, sfx, $, esc, clamp, lerp, lang } from '../lab.js';
+import { drawPerson, drawRig, ARMS } from '../people.js';
 
 // --- texts -------------------------------------------------------------------------------------------------
 const T = {
@@ -228,7 +229,7 @@ const PAL = { skyT: '#9FD3F2', skyB: '#FCE7C8', tree: '#3F7D4E', wood: '#7A5232'
 const PANTS = '#4B5B82', SHOE = '#FCE7C8', RED = '#E24B4B';
 const STY = {
   a: { shirt: PAL.mia, hair: '#6B4226', skin: '#F5C6A0', style: 'pony' },
-  b: { shirt: PAL.leo, hair: '#4A3024', skin: '#E8B48C', style: 'curly' },
+  b: { shirt: PAL.leo, hair: '#2B1D17', skin: '#B17A55', style: 'curly' },
   c: { shirt: PAL.gold, hair: PAL.wood, skin: '#F0BE96', style: 'short' },
 };
 const BLK = [PAL.mia, PAL.leo, PAL.gold, PAL.heart, mix(PAL.tree, '#ffffff', .25), PAL.skyT];
@@ -336,104 +337,69 @@ function drawSeat(c) {
 }
 
 // --- the children ---------------------------------------------------------------------------------------------
-// drawn in local units (feet, or the seat top, at 0,0; up is negative), scaled by k.sc; k.O and k.rot place them in the world
+// People come from the shared module (../people.js). Standing children: drawPerson. A child sitting on the ground or on the swing
+// is drawn by drawRig from joints, with the module's own head (drawPerson, clipped to the head) on top so every face still shows.
+// Local units: feet, or the seat top, at 0,0; up is negative; scaled by k.sc; k.O and k.rot place them in the world.
+const KID = {
+  a: { age: 'child', h: 92, build: 'average', lower: 'trousers', bottom: '#4B5B82', shoe: { kind: 'sneaker', col: '#F2F0EA' }, hairStyle: 'pigtails' },
+  b: { age: 'child', h: 92, build: 'average', lower: 'trousers', bottom: '#7C6A3F', shoe: { kind: 'hightop', col: '#E7A33A' }, hairStyle: 'curly' },
+  c: { age: 'adult', h: 85, build: 'average', lower: 'trousers', bottom: '#3E4C70', shoe: { kind: 'loafer', col: '#5B3A2C' }, hairStyle: 'short' },
+};
+const AGEK = { child: { heads: 4.6, arm: .37, shw: .126, aw: .055, neck: .22, slope: .015, leg: .42 }, adult: { heads: 5.6, arm: .40, shw: .128, aw: .050, neck: .36, slope: .020, leg: .475 } };
+function moodOf(k) {
+  const m = k.mood;
+  if (k.o > .35) return m > .25 ? 'laugh' : m < -.25 ? 'angry' : 'surprised';
+  return m > .55 ? 'laugh' : m > .2 ? 'smile' : m > -.2 ? 'calm' : m > -.55 ? 'worried' : 'sad';
+}
+// the module's arm from the old angle (0 hangs, 1.57 points to the right, 3.14 straight up): the arm angles and the hand position
+function kidArm(G, s, ang) {
+  const t1 = ang, jx = s * (G.shw - G.aw * .52), jy = G.sh + G.A.slope * G.h + G.aw * .5;
+  const ex = jx + s * Math.sin(t1) * G.ua, ey = jy + Math.cos(t1) * G.ua, wx = ex + s * Math.sin(t1) * G.fa, wy = ey + Math.cos(t1) * G.fa;
+  return { a: [t1, 0], hand: [wx + s * Math.sin(t1) * G.hl * .6, wy + Math.cos(t1) * G.hl * .6], sh: [jx, jy], el: [ex, ey], wr: [wx, wy] };
+}
 function drawKid(c, k, sitting, time) {
-  const st = STY[k.id], m = k.mood, sad = clamp01(-m), joy = clamp01(m), uns = 1 - Math.min(1, Math.abs(m));
-  const skin = st.skin, skinD = shade(skin, .14), hair = st.hair, ink = '#3A2430';
-  const crouch = sitting ? 0 : k.crouch;
-  const hip = sitting ? -3 : -(24 - 17 * crouch), tTop = hip - 31, hy = tTop - 14;
+  const st = STY[k.id], K = KID[k.id], A = AGEK[K.age], m = k.mood, sad = clamp01(-m);
+  const h = K.h, r = h / A.heads / 2, crouch = sitting ? 0 : k.crouch, low = sitting || crouch > .08;
   const cs = Math.cos(k.rot), sn = Math.sin(k.rot);
   const Wd = (x, y) => [k.O[0] + k.sc * (x * cs - y * sn), k.O[1] + k.sc * (x * sn + y * cs)];
-  c.lineJoin = 'round'; c.lineCap = 'round';
-
-  // hair behind the head
-  if (st.style === 'pony') {
-    c.save(); c.translate(17, hy - 6); c.rotate(.5 + Math.sin(time * 2.2 + k.seed) * .1 - k.lean * 1.2 - k.walkAmp * .12);
-    const pg = c.createLinearGradient(-6, 0, 6, 0); pg.addColorStop(0, mix(hair, '#ffffff', .15)); pg.addColorStop(1, shade(hair, .2));
-    c.fillStyle = pg; c.strokeStyle = shade(hair, .45); c.lineWidth = 1.1;
-    c.beginPath(); c.ellipse(0, 11, 7, 14, 0, 0, 7); c.fill(); c.stroke(); c.restore();
-  }
-  c.fillStyle = hair; c.beginPath(); c.arc(0, hy - 1, st.style === 'curly' ? 19.6 : 18.8, 0, 7); c.fill();
-
-  // legs: trousers and shoes (they hang from the seat, splay on the ground, or walk)
-  for (const s of [-1, 1]) {
-    const sw = Math.sin(k.walkPh + (s > 0 ? 0 : Math.PI)) * k.walkAmp;
-    let fx, fy;
-    if (sitting) { fx = s * 7 + Math.sin(time * 3 + (s > 0 ? 0 : 1.4)) * 2; fy = 17 + 2 * Math.sin(time * 2.6 + s); }
-    else { fx = s * (6 + crouch * 17) + sw * 6 * (1 - crouch); fy = -2 - Math.max(0, sw) * 3 * (1 - crouch); }
-    c.strokeStyle = shade(PANTS, .35); c.lineWidth = 11.8; c.beginPath(); c.moveTo(s * 6, hip); c.lineTo(fx, fy - 2); c.stroke();
-    c.strokeStyle = PANTS; c.lineWidth = 10; c.stroke();
-    c.fillStyle = SHOE; c.strokeStyle = shade(SHOE, .45); c.lineWidth = 1.1;
-    c.beginPath(); c.ellipse(fx + s * 1.5, fy + 1, 7.6, 3.9, 0, 0, 7); c.fill(); c.stroke();
-  }
-
-  // T-shirt
-  const tg = c.createLinearGradient(-13, 0, 13, 0);
-  tg.addColorStop(0, mix(st.shirt, '#ffffff', .2)); tg.addColorStop(.55, st.shirt); tg.addColorStop(1, shade(st.shirt, .16));
-  c.fillStyle = tg; c.strokeStyle = shade(st.shirt, .4); c.lineWidth = 1.2;
-  c.beginPath(); c.roundRect(-12.5, tTop, 25, hip + 4 - tTop, 8); c.fill(); c.stroke();
-  c.fillStyle = skin; c.beginPath(); c.arc(0, tTop + .5, 5.2, 0, Math.PI); c.fill();
-
-  // head: ears, face, hair in front
-  c.fillStyle = skin; c.strokeStyle = shade(skin, .3); c.lineWidth = 1;
-  for (const s of [-1, 1]) { c.beginPath(); c.arc(s * 17.4, hy + 2, 3.6, 0, 7); c.fill(); c.stroke(); }
-  const hg = c.createRadialGradient(-6, hy - 7, 2, 0, hy, 21);
-  hg.addColorStop(0, mix(skin, '#ffffff', .38)); hg.addColorStop(.55, skin); hg.addColorStop(1, skinD);
-  c.fillStyle = hg; c.strokeStyle = shade(skin, .3); c.lineWidth = 1.2;
-  c.beginPath(); c.arc(0, hy, 17.6, 0, 7); c.fill(); c.stroke();
-  const hairG = c.createLinearGradient(-16, hy - 18, 16, hy - 4);
-  hairG.addColorStop(0, mix(hair, '#ffffff', .22)); hairG.addColorStop(1, hair);
-  c.fillStyle = hairG; c.strokeStyle = shade(hair, .4); c.lineWidth = 1;
-  if (st.style === 'curly') {
-    for (let i = 0; i < 8; i++) { const a = Math.PI * (1.08 + i * .12); c.beginPath(); c.arc(Math.cos(a) * 15.6, hy + Math.sin(a) * 15.6 - 1, 6.6, 0, 7); c.fill(); }
-  }
-  c.beginPath(); c.moveTo(-18.2, hy + 1); c.arc(0, hy, 18.2, Math.PI - .07, 2 * Math.PI + .07);
-  c.bezierCurveTo(14, hy - 6, 6, hy - 11, -3, hy - 10); c.bezierCurveTo(-10, hy - 9.5, -16, hy - 4, -18.2, hy + 1); c.closePath(); c.fill();
-  if (st.style === 'pony') { c.fillStyle = PAL.gold; c.beginPath(); c.arc(14.5, hy - 11, 3, 0, 7); c.fill(); c.strokeStyle = shade(PAL.gold, .4); c.stroke(); }
-
-  // face: brows, eyes with a white highlight, cheeks, mouth, a small tear when sad
-  const by = hy - 7.5 - 2.2 * uns - 2.2 * k.o;
-  c.strokeStyle = shade(hair, .2); c.lineWidth = 1.9;
-  for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * 3.6, by - 3.2 * sad); c.lineTo(s * 10, by + .8 * sad + .6 * joy); c.stroke(); }
-  const bl = ((time + k.seed * 1.7) % 3.7) < .12 ? .15 : 1, lk = k.look * 1.3;
-  for (const s of [-1, 1]) {
-    c.fillStyle = '#2B2230'; c.beginPath(); c.ellipse(s * 6.4 + lk, hy + 1.5, 2.7, R(3.3 * bl), 0, 0, 7); c.fill();
-    if (bl > .5) { c.fillStyle = '#fff'; c.beginPath(); c.arc(s * 6.4 + lk - .9, hy + .3, 1.15, 0, 7); c.fill(); }
-  }
-  c.fillStyle = `rgba(255,143,177,${.3 + .25 * joy})`;
-  for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * 10.8, hy + 7.2, 3.7, 2.4, 0, 0, 7); c.fill(); }
-  c.fillStyle = skinD; c.beginPath(); c.ellipse(0, hy + 5.6, 1.3, 1, 0, 0, 7); c.fill();
-  const my = hy + 10.6;
-  if (k.o > .08) {
-    const rx = 3 + 2.2 * k.o, ry = R(1 + 4.5 * k.o);
-    c.fillStyle = '#7A2E3A'; c.beginPath(); c.ellipse(0, my + 1, rx, ry, 0, 0, 7); c.fill();
-    c.fillStyle = 'rgba(255,143,177,.85)'; c.beginPath(); c.ellipse(0, my + 1 + ry * .45, rx * .6, R(ry * .4), 0, 0, 7); c.fill();
+  const popt = { age: K.age, build: K.build, skin: st.skin, hair: st.hair, hairStyle: K.hairStyle, top: st.shirt, bottom: K.bottom, outfit: 'tee', lower: K.lower, shoe: K.shoe, mood: moodOf(k), look: clamp(k.look, -1, 1), pose: 'straight', noShadow: true };
+  const hands = {}; let hc; // hc: head centre
+  const G = { A, h, r, shw: A.shw * h, aw: A.aw * h, sh: -(h - r * 2.36), ua: A.arm * h * .46, fa: A.arm * h * .4, hl: A.arm * h * .15 };
+  const aL = sitting ? -.32 : k.aL, aR = sitting ? .32 : k.aR;
+  if (!low) {
+    const L = kidArm(G, -1, -aL), R2 = kidArm(G, 1, aR), walk = k.walkAmp > .12 ? (Math.sin(k.walkPh) > 0 ? 1 : -1) : 0;
+    drawPerson(c, 0, 0, h, Object.assign({}, popt, { arms: { l: L.a, r: R2.a }, lean: walk || (k.id === 'b' ? -1 : 1) }));
+    hc = [0, -h + 1.14 * r]; hands.L = Wd(L.hand[0], L.hand[1]); hands.R = Wd(R2.hand[0], R2.hand[1]);
   } else {
-    c.strokeStyle = '#7A2E3A'; c.lineWidth = 1.8;
-    c.beginPath(); c.moveTo(-5, my); c.quadraticCurveTo(0, my + 7.5 * m, 5, my); c.stroke();
-    const fa = clamp01((m - .45) / .35);
-    if (fa > 0) { // a big smile opens a little
-      c.fillStyle = `rgba(122,46,58,${fa})`; c.beginPath(); c.moveTo(-5.4, my - .4); c.quadraticCurveTo(0, my + 8.5 * m, 5.4, my - .4); c.closePath(); c.fill();
+    // sitting on the ground (legs out to the sides) or on the swing (legs hang from the seat)
+    const leg = A.leg * h, lerpv = (a, b, t) => a + (b - a) * t;
+    const hipY = sitting ? -3 : lerpv(-leg, -8, crouch), tor = h * .3, chest = [0, hipY - tor, 0], H = [0, chest[1] - 1.25 * r, 2];
+    const rig = { k: h / 110, pelvis: [0, hipY, 0], chest, head: H, headR: r * .9, headUp: [0, -1], yaw: 0 };
+    for (const [nm, s] of [['L', -1], ['R', 1]]) {
+      let kn, an;
+      if (sitting) { const kick = Math.sin(time * 3 + (s > 0 ? 0 : 1.4)) * 2.2; kn = [s * 6.5, 7, 3]; an = [s * 7.5 + kick * .5, leg - 5 + kick, 0]; }
+      else { kn = [s * lerpv(5.6, 14, crouch), lerpv(-leg * .5, -17, crouch), crouch * 4]; an = [s * lerpv(6, 22, crouch), -4 + (crouch > .5 ? 0 : 0), 0]; }
+      rig['hip' + nm] = [s * 5, hipY, 0]; rig['knee' + nm] = kn; rig['ank' + nm] = an;
+      rig['heel' + nm] = [an[0], an[1] + 1.4, an[2]]; rig['ball' + nm] = [an[0] + s * 1.6, an[1] + 3.1, an[2] + 3]; rig['toe' + nm] = [an[0] + s * 2.4, an[1] + 3.3, an[2] + 5];
     }
+    const Gs = Object.assign({}, G, { sh: chest[1] });
+    for (const [nm, s, ang] of [['L', -1, aL], ['R', 1, aR]]) {
+      const a = kidArm(Gs, s, s < 0 ? -ang : ang);
+      rig['sh' + nm] = [a.sh[0], a.sh[1], 0]; rig['elb' + nm] = [a.el[0], a.el[1], 0]; rig['wrist' + nm] = [a.wr[0], a.wr[1], 0]; rig['hand' + nm] = [a.hand[0], a.hand[1], 0];
+      hands[nm] = Wd(a.hand[0], a.hand[1]);
+    }
+    drawRig(c, rig, { skin: st.skin, hair: st.hair, top: st.shirt, legs: K.bottom, shoe: K.shoe.col, outfit: 'fitted', sleeves: 'short', hairStyle: 'short', mood: 'calm' });
+    hc = [0, H[1]];
+    // the module's own head on top, so the face can be sad, laughing or shouting
+    c.save(); c.beginPath(); c.rect(-2.3 * r, hc[1] - 2.5 * r, 4.6 * r, 2.5 * r + 1.4 * r); c.clip();
+    drawPerson(c, 0, hc[1] + h - 1.14 * r, h, Object.assign({}, popt, { arms: { l: ARMS.down, r: ARMS.down } }));
+    c.restore();
   }
-  if (sad > .45) {
+  if (sad > .45) { // a small tear
     const a = clamp01((sad - .45) / .25), dy = ((time * .8) % 1) * 3;
-    c.save(); c.globalAlpha = a; c.fillStyle = PAL.skyT; c.strokeStyle = '#6FA8D0'; c.lineWidth = .7;
-    c.beginPath(); c.arc(-7.6, hy + 6.5 + dy, 1.9, 0, 7); c.fill(); c.stroke(); c.restore();
+    c.save(); c.globalAlpha = a; c.fillStyle = PAL.skyT; c.beginPath(); c.arc(-.46 * r * 1.0, hc[1] + .55 * r + dy, Math.max(1, .17 * r), 0, 7); c.fill(); c.restore();
   }
-
-  // arms last, so a raised hand can cover the eyes or the mouth
-  const hands = {};
-  for (const [name, s, ang] of [['L', -1, sitting ? -.32 : k.aL], ['R', 1, sitting ? .32 : k.aR]]) {
-    const sx = s * 11, sy = tTop + 7, ex = sx + Math.sin(ang) * 22, ey = sy + Math.cos(ang) * 22;
-    c.strokeStyle = shade(skin, .3); c.lineWidth = 9; c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.stroke();
-    c.strokeStyle = skin; c.lineWidth = 7.4; c.stroke();
-    c.strokeStyle = shade(st.shirt, .4); c.lineWidth = 11.4; c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + Math.sin(ang) * 8, sy + Math.cos(ang) * 8); c.stroke();
-    c.strokeStyle = st.shirt; c.lineWidth = 9.6; c.stroke();
-    c.fillStyle = skin; c.strokeStyle = shade(skin, .3); c.lineWidth = 1; c.beginPath(); c.arc(ex, ey, 4.5, 0, 7); c.fill(); c.stroke();
-    hands[name] = Wd(ex, ey);
-  }
-  k.hands = hands; k.head = Wd(0, hy - 22); k.mouth = Wd(0, my);
+  k.hands = hands; k.head = Wd(0, hc[1] - 1.15 * r - 4); k.mouth = Wd(0, hc[1] + .56 * r);
 }
 
 function placeKid(k, H0) {
@@ -1102,8 +1068,8 @@ function drawScene(c, time) {
   else idleProp(c, v, st.i, e);
   if (!cutting) drawRopes(c);
   for (const k of [a, b, ad]) if (!k.sit) renderKid(c, k, H0, time);
+  for (const k of [a, b, ad]) if (k.sit) renderKid(c, k, H0, time); // the seat plank is drawn over the hips, so the child sits on it
   if (!cutting) drawSeat(c);
-  for (const k of [a, b, ad]) if (k.sit) renderKid(c, k, H0, time);
   if (!S.sec && sc && sc.over) sc.over(c, u, e);
   if (!cutting) { c.save(); c.beginPath(); c.rect(300, 165, 140, 200); c.clip(); trunk(c, 118); c.restore(); } // children can hide behind the trunk
   // hearts and the "both OK" ribbon

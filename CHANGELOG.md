@@ -23,6 +23,9 @@ Six new labs for the weakest corner of the map, English writing and literature f
 - `two-masks` "Two Masks": a baker blames his friend for a lost recipe; the same start plays as comedy or tragedy on a small stage, a slider moves the moment the truth comes out, and four comic tools are found in the text.
 - `thirty-years` "The Same Day, 30 Years On": a girl's diary about selling honey with her grandad, then memoirs 10 and 30 years later; a memory board shows details that fade, change or gain meaning, plus sorting diary and memoir lines and deciding which source to trust for what.
 
+### Labs (people, round 3, #757)
+- Seven more labs draw people with the shared `labs/people.js` (#757): `same-different` (Zoe, Omar and the class as real children instead of egg shapes; magnifier hotspots moved onto the new body), `persuade` (speaker behind the lectern, five listener busts with mood from the meter, lab-side cap and headphones), `dress-weather` (dress-up base; every garment refitted to the module body), `eclipse-safe` (child in all scenes with lab-side hats and sunglasses; the giant-face close-up with the dilating pupil kept as it was), `false-belief` (Mia, Leo, Tom, grandma; Leo seen from the back and sleeping Ana via `drawRig`), `idioms` (painter and every literal picture; props on the module's hands), `fair-play` (Mia, Leo and the grown-up; sitting and swinging via `drawRig` with the module head). `labs/people.js` unchanged.
+
 ### Labs (Balaton portraits redrawn, #756)
 - `balaton-park`: all nine "Ki vagyok?" portraits redrawn as small scenes with one clean outline per animal or plant, shading and a habitat background (egret in shallow water, otter on a log, root vole in a wet meadow, buffalo in mud, bird's-eye primrose with its mealy rosette, long-eared bat at night, honey buzzard at a dug-out wasp nest, bee orchid spike, winter aconite in snow); closer crops where the animal was small.
 
