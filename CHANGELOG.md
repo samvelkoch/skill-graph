@@ -14,7 +14,7 @@ Counts in brackets are totals after that day.
 
 ## 2026-11-28
 
-### Labs (literature and writing, ages 11–14, #PRNUM)
+### Labs (literature and writing, ages 11–14, #758)
 Six new labs for the weakest corner of the map, English writing and literature for ages 11–14 (881 labs). All stories, dialogues and style samples are written separately in EN, RU and HU (own names, towns and details per language, not translations); people are drawn with `labs/people.js`.
 - `sentence-pace` "The Speed of a Sentence": one jump onto a ferry in three rhythms with a reader's-pulse monitor, a bike ride where the child picks long or short paragraphs to follow the story's tension, and one second of a football match stretched into a long sentence (slow motion).
 - `story-order` "Shuffle the Story": five winter scenes on a time line and a story line, swap them and watch tension and curiosity curves; plant one of three details in the first scene and see which one fires (Chekhov's gun); tap where two short texts jump back in time.
