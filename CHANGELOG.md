@@ -14,6 +14,15 @@ Counts in brackets are totals after that day.
 
 ## 2026-11-28
 
+### Labs (literature and writing, ages 11–14, #758)
+Six new labs for the weakest corner of the map, English writing and literature for ages 11–14 (881 labs). All stories, dialogues and style samples are written separately in EN, RU and HU (own names, towns and details per language, not translations); people are drawn with `labs/people.js`.
+- `sentence-pace` "The Speed of a Sentence": one jump onto a ferry in three rhythms with a reader's-pulse monitor, a bike ride where the child picks long or short paragraphs to follow the story's tension, and one second of a football match stretched into a long sentence (slow motion).
+- `story-order` "Shuffle the Story": five winter scenes on a time line and a story line, swap them and watch tension and curiosity curves; plant one of three details in the first scene and see which one fires (Chekhov's gun); tap where two short texts jump back in time.
+- `who-said` "Who Said That?": five friends by a broken-down bus say the same thought five ways; match lines to speakers, find the same voices in two new scenes, and compare told and shown versions of a feeling.
+- `style-detective` "Style Detective": three invented writers describe the same first snow, with style fingerprints computed from the text (sentence length, sounds, colours and comparisons, "I and you"); guess the writers of six passages and find the sentence an editor slipped in.
+- `two-masks` "Two Masks": a baker blames his friend for a lost recipe; the same start plays as comedy or tragedy on a small stage, a slider moves the moment the truth comes out, and four comic tools are found in the text.
+- `thirty-years` "The Same Day, 30 Years On": a girl's diary about selling honey with her grandad, then memoirs 10 and 30 years later; a memory board shows details that fade, change or gain meaning, plus sorting diary and memoir lines and deciding which source to trust for what.
+
 ### Labs (people, round 3, #757)
 - Seven more labs draw people with the shared `labs/people.js` (#757): `same-different` (Zoe, Omar and the class as real children instead of egg shapes; magnifier hotspots moved onto the new body), `persuade` (speaker behind the lectern, five listener busts with mood from the meter, lab-side cap and headphones), `dress-weather` (dress-up base; every garment refitted to the module body), `eclipse-safe` (child in all scenes with lab-side hats and sunglasses; the giant-face close-up with the dilating pupil kept as it was), `false-belief` (Mia, Leo, Tom, grandma; Leo seen from the back and sleeping Ana via `drawRig`), `idioms` (painter and every literal picture; props on the module's hands), `fair-play` (Mia, Leo and the grown-up; sitting and swinging via `drawRig` with the module head). `labs/people.js` unchanged.
 
