@@ -14,6 +14,13 @@ Counts in brackets are totals after that day.
 
 ## 2026-11-29
 
+### Labs (critical thinking and people, wave 2, #761)
+Four new labs for ages 10–13 on judging people and numbers fairly (890 labs). Only invented towns and people; two-sided scenes are symmetric and no lab says which side is right; people are drawn with `labs/people.js`.
+- `behind-screen` "Behind the Screen": a jury scores two pies from the same tray differently by how the bakers look, a baker's smile and confidence switched on and off move the score (the halo effect), and three contests show when a screen helps and when a measurement decides anyway.
+- `why-did-they` "Why Did They Do It?": three comic panels zoom out to what was outside the frame (once it really is a habit), the child swaps places and sees a classmate guess their reasons (the fundamental attribution error), and picks the first words that keep a talk going.
+- `other-side` "Say It for the Other Side": retell a neighbour's view in a bridge-or-ferry dispute until he says "yes, exactly" and cross out straw men, do the same for the other neighbour and find what both care about, and watch a village meeting cool down and fill with ideas without the lab choosing.
+- `what-counted` "What Exactly Was Counted?": 20% and 80% "readers" among the same 30 children by changing the definition, one day's temperature from 14 °C to 36 °C by time and place, and a survey label (what, how, when and where, who, n).
+
 ### Labs (people, round 4, #760)
 - Eight more labs draw people with the shared `labs/people.js` (#760): `pass-it-on` (six children in the whisper chain, hand to the ear when listening, bubbles anchored to the new heads), `pairs` (up to 25 children in pairs, groups and rows; held hands through the module's arms; lonely child sad), `lines-test` (classmates on the bench seen from behind, close-up busts in "Saying no"), `park-rules` (children, grandma on the bench, keeper; swing and bike riders via `drawRig` with the module head; caps and helmet lab-side), `play-script` (Tom and Lina on the stage; Lina's fox ears and tail lab-side; sitting via `drawRig`), `magna-carta` (King John, barons, knights, judge; crowns, helmets, beards and shields lab-side; the king on the throne behind its cushion), `goal-setting` (the archer holds the bow in the pointing hand; climber and target scene), `word-colour` (reader and window busts with mood, the "Man" picture, the town-hall crowd). Figures are sized so heads stay readable (about 1.5–2× the old height). `labs/people.js` unchanged.
 
