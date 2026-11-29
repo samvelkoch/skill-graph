@@ -14,6 +14,9 @@ Counts in brackets are totals after that day.
 
 ## 2026-11-29
 
+### Labs (people, round 4, #760)
+- Eight more labs draw people with the shared `labs/people.js` (#760): `pass-it-on` (six children in the whisper chain, hand to the ear when listening, bubbles anchored to the new heads), `pairs` (up to 25 children in pairs, groups and rows; held hands through the module's arms; lonely child sad), `lines-test` (classmates on the bench seen from behind, close-up busts in "Saying no"), `park-rules` (children, grandma on the bench, keeper; swing and bike riders via `drawRig` with the module head; caps and helmet lab-side), `play-script` (Tom and Lina on the stage; Lina's fox ears and tail lab-side; sitting via `drawRig`), `magna-carta` (King John, barons, knights, judge; crowns, helmets, beards and shields lab-side; the king on the throne behind its cushion), `goal-setting` (the archer holds the bow in the pointing hand; climber and target scene), `word-colour` (reader and window busts with mood, the "Man" picture, the town-hall crowd). Figures are sized so heads stay readable (about 1.5–2× the old height). `labs/people.js` unchanged.
+
 ### Labs (maths, ages 12–14, #759)
 Five new maths labs for ages 12–14, one of the two thinnest corners of the map (886 labs). Each has a running model with two linked pictures and a predict-then-reveal step.
 - `two-brackets` "Two Brackets, One Rectangle": (x + a)(x + b) as a rectangle cut into four pieces next to its grid table; minus signs that cut a strip away; the square trap (x + 3)² ≠ x² + 9 with a graph of the gap; and a square plot changed by +d and −d.
