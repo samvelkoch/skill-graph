@@ -14,6 +14,13 @@ Counts in brackets are totals after that day.
 
 ## 2026-11-29
 
+### Labs (critical thinking and people, wave 2, #PR)
+Four new labs for ages 10–13 on judging people and numbers fairly (890 labs). Only invented towns and people; two-sided scenes are symmetric and no lab says which side is right; people are drawn with `labs/people.js`.
+- `behind-screen` "Behind the Screen": a jury scores two pies from the same tray differently by how the bakers look, a baker's smile and confidence switched on and off move the score (the halo effect), and three contests show when a screen helps and when a measurement decides anyway.
+- `why-did-they` "Why Did They Do It?": three comic panels zoom out to what was outside the frame (once it really is a habit), the child swaps places and sees a classmate guess their reasons (the fundamental attribution error), and picks the first words that keep a talk going.
+- `other-side` "Say It for the Other Side": retell a neighbour's view in a bridge-or-ferry dispute until he says "yes, exactly" and cross out straw men, do the same for the other neighbour and find what both care about, and watch a village meeting cool down and fill with ideas without the lab choosing.
+- `what-counted` "What Exactly Was Counted?": 20% and 80% "readers" among the same 30 children by changing the definition, one day's temperature from 14 °C to 36 °C by time and place, and a survey label (what, how, when and where, who, n).
+
 ### Labs (maths, ages 12–14, #759)
 Five new maths labs for ages 12–14, one of the two thinnest corners of the map (886 labs). Each has a running model with two linked pictures and a predict-then-reveal step.
 - `two-brackets` "Two Brackets, One Rectangle": (x + a)(x + b) as a rectangle cut into four pieces next to its grid table; minus signs that cut a strip away; the square trap (x + 3)² ≠ x² + 9 with a graph of the gap; and a square plot changed by +d and −d.
