@@ -14,7 +14,7 @@ Counts in brackets are totals after that day.
 
 ## 2026-11-29
 
-### Labs (critical thinking and people, wave 2, #PR)
+### Labs (critical thinking and people, wave 2, #761)
 Four new labs for ages 10–13 on judging people and numbers fairly (890 labs). Only invented towns and people; two-sided scenes are symmetric and no lab says which side is right; people are drawn with `labs/people.js`.
 - `behind-screen` "Behind the Screen": a jury scores two pies from the same tray differently by how the bakers look, a baker's smile and confidence switched on and off move the score (the halo effect), and three contests show when a screen helps and when a measurement decides anyway.
 - `why-did-they` "Why Did They Do It?": three comic panels zoom out to what was outside the frame (once it really is a habit), the child swaps places and sees a classmate guess their reasons (the fundamental attribution error), and picks the first words that keep a talk going.
