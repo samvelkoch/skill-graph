@@ -12,6 +12,17 @@ Hungarian is on the site: [What's new](https://samvelkoch.github.io/skill-graph/
 
 Counts in brackets are totals after that day.
 
+## 2026-11-29
+
+### Labs (maths, ages 12–14, #759)
+Five new maths labs for ages 12–14, one of the two thinnest corners of the map (886 labs). Each has a running model with two linked pictures and a predict-then-reveal step.
+- `two-brackets` "Two Brackets, One Rectangle": (x + a)(x + b) as a rectangle cut into four pieces next to its grid table; minus signs that cut a strip away; the square trap (x + 3)² ≠ x² + 9 with a graph of the gap; and a square plot changed by +d and −d.
+- `cross-angles` "One Line, Two Crossings": slide one crossing of two parallel lines onto the other, name angle pairs on a turned diagram, tilt a line to see the rules break, and measure the Earth with Eratosthenes' shadow.
+- `per-one` "How Much for One?": speed from a race and its distance–time graph, the average-speed trap there and back, density with a water tank and a mass–volume graph, and km/h to m/s as a unit-cancelling chain.
+- `iso-draw` "Draw It in 3D": stack cubes on a plan and see the isometric drawing, cavalier and cabinet drawings and a room drawn to scale 1 : 100, and count the cubes a drawing hides.
+- `round-range` "Somewhere in Between": the range a rounded number stands for (65 ≤ x < 75), the smallest and largest room from rounded measurements, and whether a lift of rounded people can be overloaded.
+- The topic "Discounts and GST" is now listed under the existing lab `price-tag`, which already teaches discounts and tax inside a price.
+
 ## 2026-11-28
 
 ### Labs (literature and writing, ages 11–14, #758)
