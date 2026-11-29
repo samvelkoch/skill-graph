@@ -14,7 +14,7 @@ Counts in brackets are totals after that day.
 
 ## 2026-11-29
 
-### Labs (maths, ages 12–14, #PRNUM)
+### Labs (maths, ages 12–14, #759)
 Five new maths labs for ages 12–14, one of the two thinnest corners of the map (886 labs). Each has a running model with two linked pictures and a predict-then-reveal step.
 - `two-brackets` "Two Brackets, One Rectangle": (x + a)(x + b) as a rectangle cut into four pieces next to its grid table; minus signs that cut a strip away; the square trap (x + 3)² ≠ x² + 9 with a graph of the gap; and a square plot changed by +d and −d.
 - `cross-angles` "One Line, Two Crossings": slide one crossing of two parallel lines onto the other, name angle pairs on a turned diagram, tilt a line to see the rules break, and measure the Earth with Eratosthenes' shadow.
